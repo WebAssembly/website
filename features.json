@@ -610,7 +610,7 @@
         "typedFunctionReferences": "47",
         "typeReflection": null,
         "webContentSecurityPolicy": null,
-        "wideArithmetic": ["flag", "Requires flag `--wasm=wide-arithmetic`"]
+        "wideArithmetic": "49"
       }
     },
     "Wasmer": {
