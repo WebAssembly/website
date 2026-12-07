@@ -6,4 +6,6 @@ group :jekyll_plugins do
 end
 gem 'html-pipeline', '~> 2.5'
 gem 'nokogiri', '~> 1.11'
-gem 'html-proofer', '~> 3.6'
+gem 'html-proofer', '~> 5.2'
+gem 'rexml'
+gem 'liquid', '~> 4.0.4'
