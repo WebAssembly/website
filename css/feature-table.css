@@ -64,7 +64,7 @@
   align-items: end;
   gap: 1.5rem;
   row-gap: 0.75rem;
-  font-size: .9rem;
+  font-size: 0.9rem;
 }
 
 #table-actions legend {
@@ -164,19 +164,122 @@
   }
 }
 
-#feature-scroll {
-  width: max-content;
+/*
+ * Page layout for the feature table.
+ *
+ * The table is often wider than the viewport, but it is also much taller than
+ * the viewport, so a scroll container around the table would put its
+ * horizontal scrollbar far below the fold. Instead the whole page is widened
+ * to fit the table and the viewport itself scrolls horizontally, so that its
+ * native scrollbar is always visible. Everything else on the page is pinned
+ * with `position: sticky` so that only the table moves horizontally.
+ */
+
+html {
+  /* `100cqw` = viewport width without the vertical scrollbar. */
+  container-type: inline-size;
+
+  /* Mirrors `section` and `.container` from `custom.css`. */
+  --section-padding: 12px;
+  --container-max-width: 1080px;
+  --container-padding: 15px;
+  --container-width: min(
+    var(--container-max-width),
+    100cqw - 2 * var(--section-padding)
+  );
+  --content-width: calc(var(--container-width) - 2 * var(--container-padding));
+  --content-gutter: calc((100cqw - var(--content-width)) / 2);
+}
+
+@media (min-width: 900px) {
+  html {
+    --section-padding: 24px;
+  }
+}
+
+body {
+  /* As wide as the table (its min-content width) if it overflows, otherwise
+   * as wide as the viewport. */
+  width: fit-content;
   min-width: 100%;
-  max-width: 95vw;
-  margin: 0 50%;
+}
+
+body > section,
+body > section > .container {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* Everything but the table itself stays in the viewport horizontally. */
+body > header,
+body > footer,
+body > section > .container > :not(#feature-table),
+#table-actions {
+  position: sticky;
+  left: 0;
+  width: 100cqw;
+}
+
+body > section > .container > :not(#feature-table),
+#table-actions {
+  padding-inline: var(--content-gutter);
+}
+
+body > footer.container {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: max(
+    var(--container-padding),
+    (100cqw - var(--container-max-width)) / 2 + var(--container-padding)
+  );
+}
+
+#feature-scroll {
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  min-width: 100cqw;
+  padding-inline: 2.5cqw;
   margin-top: 0.85rem;
-  transform: translateX(-50%);
-  overflow-x: auto;
+}
+
+/* Overlay scrollbars (e.g. macOS by default) are hidden unless scrolling,
+ * which makes it hard to tell that the page is horizontally scrollable.
+ * Styled `::-webkit-scrollbar` is always shown in Chromium and WebKit. */
+html::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html::-webkit-scrollbar-track,
+html::-webkit-scrollbar-corner {
+  background-color: var(--color-bg-secondary);
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--color-fg) 30%, transparent);
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: 6px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--color-fg) 50%, transparent);
+}
+
+/* Chromium 121+ ignores `::-webkit-scrollbar` when standard properties are
+ * present, so only use them where the former is unsupported (Firefox). */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: color-mix(in srgb, var(--color-fg) 30%, transparent)
+      var(--color-bg-secondary);
+  }
 }
 
 table {
   width: min-content;
-  min-width: 100%;
+  min-width: min(var(--content-width), 100%);
   margin: 0;
   overflow: initial; /* Required for sticky headers */
 
