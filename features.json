@@ -1238,6 +1238,42 @@
         "webContentSecurityPolicy": null,
         "wideArithmetic": true
       }
+    },
+    "WAH": {
+      "url": "https://github.com/lifthrasiir/wah",
+      "logo": "/images/wah.png",
+      "category": "Standalone Runtimes",
+      "features": {
+        "bigInt": null,
+        "bulkMemory": "2630",
+        "compactImportSection": false,
+        "customAnnotationSyntaxInTheTextFormat": null,
+        "customPageSizes": false,
+        "esmIntegration": null,
+        "exceptions": false,
+        "exceptionsFinal": "2630",
+        "extendedConst": "2630",
+        "gc": "2630",
+        "jspi": null,
+        "jsStringBuiltins": null,
+        "memory64": "2630",
+        "multiMemory": "2630",
+        "multiValue": "2630",
+        "mutableGlobals": "2630",
+        "profiles": ["2630", "Deterministic profile only"],
+        "referenceTypes": "2630",
+        "relaxedSimd": "2630",
+        "saturatedFloatToInt": "2630",
+        "signExtensions": "2630",
+        "simd": "2630",
+        "stackSwitching": false,
+        "tailCall": "2630",
+        "threads": false,
+        "typedFunctionReferences": "2630",
+        "typeReflection": null,
+        "webContentSecurityPolicy": null,
+        "wideArithmetic": false
+      }
     }
   }
 }
