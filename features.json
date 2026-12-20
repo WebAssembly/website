@@ -790,7 +790,7 @@
       "features": {
         "bigInt": null,
         "bulkMemory": true,
-        "componentModel": [true, "WASI 0.2 command components (wasi:cli/run) execute end-to-end on both engines"],
+        "componentModel": [true, "WASI 0.2 and 0.3 components execute (`wasi:cli/run`, and `wasi:http/service` via `zwasm serve`); components run on the interpreter engine only"],
         "customAnnotationSyntaxInTheTextFormat": null,
         "customPageSizes": true,
         "esmIntegration": null,
