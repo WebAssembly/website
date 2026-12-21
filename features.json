@@ -329,10 +329,7 @@
       "category": "Web Browsers",
       "features": {
         "bigInt": "78",
-        "branchHinting": [
-          "flag",
-          "Enabled in Nightly, requires flag `javascript.options.wasm_branch_hinting` in Beta/Release"
-        ],
+        "branchHinting": "148",
         "bulkMemory": "79",
         "customAnnotationSyntaxInTheTextFormat": null,
         "exceptionsFinal": "131",
@@ -383,18 +380,12 @@
         "gc": "18.2",
         "jspi": "27",
         "jsStringBuiltins": "26.2",
-        "memory64": [
-          "flag",
-          "Supported in Safari Technical Preview 251"
-        ],
+        "memory64": "27.3",
         "multiValue": "13.1",
         "mutableGlobals": "13.1",
         "profiles": null,
         "referenceTypes": "15",
-        "relaxedSimd": [
-          "flag",
-          "Requires JavaScriptCore flag `useWebAssemblyRelaxedSIMD`"
-        ],
+        "relaxedSimd": "27.3",
         "saturatedFloatToInt": "15",
         "signExtensions": [
           "14.1",
