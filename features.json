@@ -514,6 +514,7 @@
       "category": "Standalone Runtimes",
       "features": {
         "bigInt": "21.3",
+        "branchHinting": "25.3",
         "bulkMemory": "23.0",
         "customAnnotationSyntaxInTheTextFormat": null,
         "exceptions": [
@@ -532,9 +533,11 @@
         "saturatedFloatToInt": "22.3",
         "signExtensions": "22.3",
         "simd": "24.1",
+        "tailCall": "25.4",
         "threads": ["flag", "Requires flag `--wasm.Threads=true`"],
         "typedFunctionReferences": "25.1",
-        "webContentSecurityPolicy": null
+        "webContentSecurityPolicy": null,
+        "wideArithmetic": ["flag", "Requires flag `--wasm.WideArithmetic=true`"]
       }
     },
     "Endive": {
