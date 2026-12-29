@@ -4,7 +4,7 @@
     "acquireReleaseAtomics": {
       "description": "Acquire-Release Atomics",
       "url": "https://github.com/WebAssembly/acquire-release-atomics",
-      "phase": 2
+      "phase": 3
     },
     "bigInt": {
       "description": "JS BigInt to Wasm i64 Integration",
