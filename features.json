@@ -74,7 +74,7 @@
     "extendedNameSection": {
       "description": "Extended Name Section",
       "url": "https://github.com/WebAssembly/extended-name-section/blob/main/proposals/extended-name-section/Overview.md",
-      "phase": 2
+      "phase": 3
     },
     "flexibleVectors": {
       "description": "Flexible Vectors",
