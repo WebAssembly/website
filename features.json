@@ -4,7 +4,7 @@
     "acquireReleaseAtomics": {
       "description": "Acquire-Release Atomics",
       "url": "https://github.com/WebAssembly/acquire-release-atomics",
-      "phase": 2
+      "phase": 3
     },
     "bigInt": {
       "description": "JS BigInt to Wasm i64 Integration",
@@ -74,7 +74,7 @@
     "extendedNameSection": {
       "description": "Extended Name Section",
       "url": "https://github.com/WebAssembly/extended-name-section/blob/main/proposals/extended-name-section/Overview.md",
-      "phase": 2
+      "phase": 3
     },
     "flexibleVectors": {
       "description": "Flexible Vectors",
@@ -331,6 +331,7 @@
         "bigInt": "78",
         "branchHinting": "148",
         "bulkMemory": "79",
+        "compactImportSection": "155",
         "customAnnotationSyntaxInTheTextFormat": null,
         "exceptionsFinal": "131",
         "exceptions": "100",
@@ -356,10 +357,7 @@
           "Enabled in Nightly, requires flag `--enable-wasm-type-reflections` in Beta/Release"
         ],
         "webContentSecurityPolicy": "102",
-        "wideArithmetic": [
-          "flag",
-          "Enabled in Nightly, requires flag `javascript.options.wasm_wide_arithmetic` in Beta/Release"
-        ]
+        "wideArithmetic": "155"
       }
     },
     "Safari": {
@@ -381,6 +379,7 @@
         "jspi": "27",
         "jsStringBuiltins": "26.2",
         "memory64": "27.3",
+        "multiMemory": "27.3",
         "multiValue": "13.1",
         "mutableGlobals": "13.1",
         "profiles": null,
